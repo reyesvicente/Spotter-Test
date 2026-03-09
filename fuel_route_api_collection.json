@@ -1,0 +1,72 @@
+{
+	"info": {
+		"_postman_id": "fuel-route-api-collecton",
+		"name": "Fuel Route API",
+		"description": "Collection for testing the Fuel Route Optimization API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Calculate Route and Fuel Stops",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"start\": \"New York, NY\",\n  \"end\": \"Los Angeles, CA\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/route/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"route",
+						""
+					]
+				},
+				"description": "Calculates the driving route between two US cities and determines optimal fuel stops based on vehicle range and fuel prices."
+			},
+			"response": []
+		},
+		{
+			"name": "Short Route Test",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"start\": \"Seattle, WA\",\n  \"end\": \"Portland, OR\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/route/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"route",
+						""
+					]
+				},
+				"description": "A shorter route to verify logic without transcontinental distances."
+			},
+			"response": []
+		}
+	]
+}
